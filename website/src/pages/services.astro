@@ -2,7 +2,7 @@
 import Page from '../layouts/Page.astro';
 import { SERVICES, SITE } from '../site';
 import { FAQ } from '../data/faq';
-import { ADD_ONS, CUSTOM_QUOTE, EVENT_DAY, FIRST_VIDEO_FREE, NOT_INCLUDED, PACKAGES, RATE_INCLUDES, RATE_TERMS } from '../data/pricing';
+import { ADD_ONS, EVENT_DAY, FIRST_VIDEO_FREE, MONTHLY_NOTE, MONTHLY_PLANS, NOT_INCLUDED, PACKAGES, RATE_INCLUDES, RATE_TERMS } from '../data/pricing';
 import { DRONE_BANNER, DRONE_CLIPS } from '../data/drone';
 import { GEAR } from '../data/business';
 import { FEATURED } from '../data/featured';
@@ -126,8 +126,8 @@ const faqSchema = {
   <section id="pricing" class="pricing">
     <h2>Pricing</h2>
     <p>
-      Choose a single short video, or half-day or full-day coverage of your event. All prices include editing. All
-      other projects are priced by custom quote.
+      Two ways to work with us: a simple monthly plan for a steady stream of content, or a one-time project for a
+      single video or an event. All prices include editing.
     </p>
     {FIRST_VIDEO_FREE.on && (
       <div class="free-offer">
@@ -137,6 +137,21 @@ const faqSchema = {
         <a href="/start?free=1" class="btn btn-primary">Request your free video</a>
       </div>
     )}
+    <h3 class="price-group">Monthly content</h3>
+    <div class="monthly">
+      {MONTHLY_PLANS.map((m) => (
+        <div class:list={['rate', { best: !!m.badge }]}>
+          <p class="rate-tier">{m.badge ?? 'Monthly'}</p>
+          <p class="rate-name">{m.name}</p>
+          <p class="rate-price">{m.price}<span class="rate-per">/month</span></p>
+          <p class="rate-time">{m.time}</p>
+          <ul>{m.includes.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <p class="monthly-note">{MONTHLY_NOTE}</p>
+
+    <h3 class="price-group">One-time projects</h3>
     <div class="rates">
       {PACKAGES.map((r) => (
         <div class:list={['rate', { best: r.tier === 'Best' }]}>
@@ -169,15 +184,6 @@ const faqSchema = {
       ))}
     </ol>
 
-    <div class="custom">
-      <div>
-        <p class="rate-name">Custom quote</p>
-        <p class="custom-title">{CUSTOM_QUOTE.title}</p>
-        <p>{CUSTOM_QUOTE.text}</p>
-      </div>
-      <a href="/start" class="btn">Request a custom quote</a>
-    </div>
-
     <p class="label">Every project includes:</p>
     <ul class="checks">
       {RATE_INCLUDES.map((i) => <li>{i}</li>)}
@@ -192,12 +198,12 @@ const faqSchema = {
 
   </section>
 
-  <h2>Not sure which service fits?</h2>
+  <h2>Not sure where to start?</h2>
   <p>
-    Many clients combine services: a podcast episode can supply a month of clips, and event coverage can become a
-    brand film. Tell us about your business and we will prepare a plan.
+    Begin with your free first video. Many clients then move to a monthly plan, so they always have fresh content
+    without having to think about filming.
   </p>
-  <a href="/start" class="btn btn-primary">Request a free quote</a>
+  <a href="/start?free=1" class="btn btn-primary">Request your free video</a>
 
   <section id="faq" class="faq">
     <h2>Frequently asked questions</h2>
@@ -290,14 +296,12 @@ const faqSchema = {
   .event-day strong { display: block; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.92rem; margin-bottom: 4px; }
   .event-day span { color: #d9d2c4; font-size: 0.92rem; }
   @media (max-width: 760px) { .event-day { grid-template-columns: 1fr 1fr; } }
-  /* Custom quote: everything that isn't a package. */
-  .custom {
-    display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin: 0 0 32px; padding: 20px 22px;
-    border: 1px solid var(--glass-line); border-left: 3px solid var(--red); border-radius: var(--card-radius); background: var(--card-fill);
-  }
-  .custom > div { flex: 1 1 320px; }
-  .custom p { margin: 0; }
-  .custom-title { font-family: var(--font-display); font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text) !important; margin: 4px 0 6px !important; }
+  /* Monthly content: two plans side by side, above the one-time projects. */
+  .price-group { margin-top: 40px !important; }
+  .monthly { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 12px; align-items: start; }
+  .rate-per { font-size: 0.95rem; color: var(--text-muted); margin-left: 4px; letter-spacing: 0.02em; }
+  .monthly-note { font-size: 0.94rem; margin: 0 0 8px !important; }
+  @media (max-width: 700px) { .monthly { grid-template-columns: 1fr; } }
   .terms { margin: 18px 0 0; padding-left: 1.1em; color: var(--text-muted); font-size: 0.92rem; }
   .terms li { margin-bottom: 4px; }
   @media (max-width: 700px) { .rates { grid-template-columns: 1fr; } }

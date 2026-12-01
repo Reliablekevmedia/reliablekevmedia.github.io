@@ -1,8 +1,9 @@
 import { FOUNDED, GEAR, TURNAROUND } from './business';
-import { ADD_ONS, FIRST_VIDEO_FREE, PACKAGES } from './pricing';
+import { ADD_ONS, FIRST_VIDEO_FREE, MONTHLY_PLANS, PACKAGES } from './pricing';
 
 const [single, half, full] = PACKAGES;
 const [drone] = ADD_ONS;
+const [monthly1, monthly2] = MONTHLY_PLANS;
 
 // Questions people ask before booking. Shown on the Services page (/services#faq).
 export const FAQ = [
@@ -19,11 +20,11 @@ export const FAQ = [
   },
   {
     q: 'How much does it cost?',
-    a: `A single video is ${single.price}: ${single.short}. For events, a half day (up to 4 hours) starts at ${half.price} and includes ${half.short}. A full day (up to 8 hours) starts at ${full.price} and includes ${full.short}. Drone footage can be added from ${drone.price}. All other projects, including brand films, sit-down interviews with owners, podcasts and monthly content, are priced by custom quote. You will always receive a clear price before any filming begins.`,
+    a: `Monthly content is ${monthly1.price} per month for one shoot (4 edited videos) or ${monthly2.price} per month for two shoots (8 edited videos). For one-time projects, a single video is ${single.price}: ${single.short}. For events, a half day (up to 4 hours) starts at ${half.price} and includes ${half.short}. A full day (up to 8 hours) starts at ${full.price} and includes ${full.short}. Drone footage can be added from ${drone.price}. You will always receive a clear price before any filming begins.`,
   },
   {
-    q: 'What is the difference between a package and a custom quote?',
-    a: 'A package (a single video, or half-day or full-day event coverage) is designed for clients who need filming with defined deliverables and a set price. A custom quote covers all other work, such as brand films, sit-down interviews with owners, podcasts and monthly content, which require additional planning, direction and editing.',
+    q: 'How does the monthly plan work?',
+    a: 'Each month begins with a short planning call. We then film on site for two to three hours, once or twice a month, and deliver four edited vertical videos per shoot, ready to post. Interviews, podcast-style conversations and brand stories can all be part of those shoots. The plan is month to month, with no long-term commitment.',
   },
   {
     q: 'Do I receive the raw footage?',

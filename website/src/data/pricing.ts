@@ -1,7 +1,9 @@
 // Pricing (all-in: filming plus edited video). Shown on the Services page, in the FAQ and in the phone scroll.
 // Kev's direction (Nov 13, 2026): the half and full day are shoot rates for general events: no planning call and no
-// sit-down Q&A built in (an event space may not want one). Anything else (brand films, a sit-down story with the
-// owner, podcasts, monthly content) is a custom quote. Deliverables below confirmed by Kev.
+// sit-down Q&A built in (an event space may not want one). Deliverables below confirmed by Kev.
+// Dec 1, 2026: no custom quotes for now. Ongoing work is a simple monthly plan (MONTHLY_PLANS, from Kev's Retainer
+// Pricing notes: about $600 for one 2–3 hour shoot, $1,100 for two); brand films, podcasts and interviews are filmed
+// as part of those monthly shoots.
 
 // Good / Better / Best. `from: true` shows the price as a starting point ("from $500").
 export interface Package {
@@ -63,11 +65,33 @@ export const EVENT_DAY = {
   ],
 };
 
-// Everything that isn't a package.
-export const CUSTOM_QUOTE = {
-  title: 'Everything else',
-  text: 'Brand films, sit-down interviews with owners, podcasts and Q&As, monthly content, and productions involving multiple locations or days. Each project is planned with you and priced individually.',
-};
+// Monthly content: a simple monthly plan (Kev's main offer from Dec 2026). Four edited videos per shoot.
+export interface MonthlyPlan {
+  name: string;
+  price: string;
+  time: string;
+  includes: string[];
+  badge?: string;
+}
+
+export const MONTHLY_PLANS: MonthlyPlan[] = [
+  {
+    name: 'Once a month',
+    price: '$600',
+    time: '1 shoot a month, 2–3 hours on site',
+    includes: ['A planning call before we record', '4 edited vertical videos, ready to post', 'Captions and licensed music on every video'],
+  },
+  {
+    name: 'Twice a month',
+    price: '$1,100',
+    time: '2 shoots a month, 2–3 hours each',
+    includes: ['A planning call before we record', '8 edited vertical videos, ready to post', 'Captions and licensed music on every video'],
+    badge: 'Best value',
+  },
+];
+
+export const MONTHLY_NOTE =
+  'Month to month, with no long-term commitment. Interviews, podcast-style conversations and brand stories can all be filmed during your monthly shoots.';
 
 export const ADD_ONS = [
   { name: 'Drone footage', price: '$300', from: true, note: 'Aerial footage of your venue or event, available with a half-day or full-day package.' },
@@ -83,7 +107,6 @@ export const RATE_INCLUDES = [
 
 export const NOT_INCLUDED = [
   'Scripts, storyboards or multi-day productions',
-  'Sit-down interviews or Q&As (available by custom quote)',
   'Voiceover or motion graphics',
   'Raw footage (available as an add-on)',
   'Additional locations, or more videos than listed',
@@ -91,8 +114,8 @@ export const NOT_INCLUDED = [
 ];
 
 export const RATE_TERMS = [
-  'Prices shown are starting rates. You will receive a detailed quote before any filming begins.',
-  'Any work beyond the listed scope is quoted before it begins.',
+  'Event prices are starting rates. You will receive a clear price before any filming begins.',
+  'Any work beyond the listed scope is priced before it begins.',
   'Rush delivery is not available.',
 ];
 

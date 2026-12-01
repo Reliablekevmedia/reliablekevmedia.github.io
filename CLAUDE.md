@@ -89,11 +89,16 @@ Services headings, `SITE.description` (also the Google business data in `Base.as
   (not only businesses), one per client, North Jersey, "minimal planning", no contract. The paragraph also says why it
   is offered (Kev, Nov 14): North Jersey is a competitive market and marketing is met with skepticism, so the first
   video is the proof. `on: false` turns the offer off everywhere.
+- **Monthly plans, no custom quotes (decided Dec 1, 2026)**: Kev is not doing custom quotes for now; ongoing work is a
+  simple monthly plan to build relationships: once a month $600 (one 2–3 hour shoot, 4 edited videos), twice a month
+  $1,100 (two shoots, 8 videos), planning call included, month to month (`MONTHLY_PLANS` in `src/data/pricing.ts`,
+  from his Retainer Pricing doc). They lead the Services pricing, above the one-time projects. Interviews, podcasts and
+  brand stories are filmed during the monthly shoots. Individual client quotes (Jed, Kris) live in his Claude Docs and
+  stay off the site.
 - **Event packages (decided Nov 13, 2026)**: the half and full day are shoot rates for general events, priced as before
   (from $500 / from $1,100). Half day: 5 short vertical clips. Full day: a 2–3 minute highlight video + 6 clips. No
-  planning call and no sit-down Q&A built in; those and everything else (brand films, podcasts, monthly content) are a
-  custom quote. "How an event day goes" (`EVENT_DAY`) is the default outline for clients without a schedule. All in
-  `src/data/pricing.ts`.
+  planning call and no sit-down Q&A built in. "How an event day goes" (`EVENT_DAY`) is the default outline for clients
+  without a schedule. All in `src/data/pricing.ts`.
 - **Art in the Park credit**: the Art in the Park reel (`src/data/reels.ts`) shows One Brick Media branding, so it is
   credited "with One Brick Media". Confirm with Kev how he wants it credited.
 - **Phone scroll go-ahead**: on phones the homepage can be one menu-free scroll (`src/components/PhoneHome.astro`).

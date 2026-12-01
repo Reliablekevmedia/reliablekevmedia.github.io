@@ -4,7 +4,7 @@
 // It shows only when <html> has data-phone-scroll (set in Base.astro) on a phone-width screen; desktop
 // never sees it. Everything here pulls from the same data as the full pages, so edits show up in both.
 import { SITE, SERVICES } from '../site';
-import { ADD_ONS, FIRST_VIDEO_FREE, PACKAGES, RATE_INCLUDES } from '../data/pricing';
+import { ADD_ONS, FIRST_VIDEO_FREE, MONTHLY_PLANS, PACKAGES, RATE_INCLUDES } from '../data/pricing';
 import { DRONE_CLIPS } from '../data/drone';
 import { FEATURED } from '../data/featured';
 import { PHONE } from '../data/diy';
@@ -44,7 +44,7 @@ const stars = (n: number) => '★'.repeat(Math.round(n));
         </div>
       ))}
     </div>
-    <p class="ph-addon">{ADD_ONS.map((a) => <>Add {a.name.toLowerCase()} {a.from && 'from '}{a.price}.</>)} All other projects, including brand films, podcasts and monthly content, are priced by custom quote.</p>
+    <p class="ph-addon">{ADD_ONS.map((a) => <>Add {a.name.toLowerCase()} {a.from && 'from '}{a.price}.</>)} Monthly content: {MONTHLY_PLANS.map((p, i) => <>{i ? ' or ' : ''}{p.price} for {p.name.toLowerCase()}</>)}.</p>
     <ul class="checks ph-list">{RATE_INCLUDES.map((i) => <li>{i}</li>)}</ul>
   </section>
 
